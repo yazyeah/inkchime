@@ -1,0 +1,835 @@
+/* Two ways into a drawing. The frequency button changes the angular grid
+   without touching the sketch itself or refitting a received letter. */
+.tools .pin-density {
+  height: 29px;
+  border-radius: 7px;
+  padding: 0 7px;
+  gap: 5px;
+  color: #635f57;
+  background: #f5f2ed;
+  font: 500 12px/1 var(--mono);
+}
+.tools .pin-density[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--pale);
+}
+.tools .pin-density:hover {
+  box-shadow: 0 0 0 1px var(--ink) inset;
+}
+.starters:has(.from-music) {
+  margin-top: clamp(9px, 1.6vh, 24px);
+}
+.starters .label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.starters .from-music {
+  color: var(--ink);
+  font:
+    650 13px/1 DM,
+    'Microsoft YaHei',
+    sans-serif;
+  letter-spacing: -0.012em;
+  gap: 6px;
+  min-height: 30px;
+  margin-right: -5px;
+  padding: 0 6px;
+}
+.starters .from-music:hover {
+  background: var(--pale);
+}
+.starters .from-music svg:last-child {
+  transition: transform 0.22s;
+}
+.starters .from-music:hover svg:last-child {
+  transform: translateX(2px);
+}
+.starters:has(.from-music) .starter-grid {
+  margin-top: 5px;
+}
+@media (max-width: 1090px) and (min-width: 841px), (max-width: 420px) {
+  .tools .trace span {
+    display: none;
+  }
+  .tools .sep {
+    margin-inline: 3px;
+  }
+  .tools > div {
+    gap: 1px;
+  }
+  .tools .pin-density {
+    gap: 4px;
+    padding: 0 5px;
+  }
+}
+@media (max-width: 362px) {
+  .tools .icon {
+    width: 29px;
+  }
+  .tools .pin-density svg {
+    display: none;
+  }
+  .tools .pin-density {
+    min-width: 30px;
+  }
+  .tools button.trace {
+    padding-inline: 5px;
+  }
+  .starters .from-music {
+    font-size: 12px;
+  }
+}
+@media (max-height: 760px) and (min-width: 841px) {
+  .starters:has(.from-music) {
+    margin-top: 7px;
+  }
+}
+
+/* A warm print folio, independent of the film's dark viewing space. */
+#dialog.music-room {
+  --room-pad: clamp(15px, 2.2vw, 28px);
+  --room-accent: #bc4021;
+  width: min(965px, calc(100vw - 40px), max(620px, calc((100dvh - 315px) * 1.88)));
+  max-height: calc(100dvh - 24px);
+  max-width: calc(100vw - 12px);
+  border: 1px solid #ffffffbc;
+  border-radius: 22px;
+  background: #fffdf7;
+  color: #282720;
+  box-shadow:
+    0 28px 110px #1d160f4d,
+    0 3px 18px #23160718;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c7c3b7 transparent;
+}
+#dialog.music-room::backdrop {
+  background: radial-gradient(ellipse at 48% 30%, #40372572, #191618bc);
+  backdrop-filter: blur(13px) saturate(0.74);
+}
+html:has(#dialog.music-room[open]) {
+  overflow: hidden;
+}
+#dialog.music-room form {
+  padding: 0;
+}
+.music-room button {
+  white-space: nowrap;
+}
+.music-room :is(button, input, select):focus-visible {
+  outline: 2px solid #b84429;
+  outline-offset: -1px;
+}
+.music-room .dialog-head {
+  height: 66px;
+  padding-inline: var(--room-pad);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.music-room #dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font: 720 clamp(23px, 2vw, 29px) / 1.04 var(--serif);
+  letter-spacing: -0.048em;
+}
+.music-room #dialog-title svg {
+  color: #de502d;
+  width: 1.15em;
+  height: 1.07em;
+}
+#music-import {
+  margin-left: auto;
+}
+.music-room #dialog-x {
+  color: #38352d;
+  background: #2c291f0b;
+  border-radius: 50%;
+  width: 33px;
+  height: 33px;
+  margin-right: -3px;
+}
+.music-room #dialog-x:hover {
+  background: #2c291f17;
+}
+.music-room #music-open {
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 650;
+  gap: 7px;
+  background: #272722;
+  color: #fffcf2;
+}
+.music-room #music-open:hover {
+  background: #484434;
+}
+#music-picture {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f8e6c8;
+}
+#music-art {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+#music-art:active:not(:disabled) {
+  transform: none;
+}
+#music-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1024/544;
+  object-fit: cover;
+}
+#music-peek {
+  position: absolute;
+  bottom: 14px;
+  left: var(--room-pad);
+  min-height: 32px;
+  padding: 0 12px;
+  color: #fff9eb;
+  background: #192029d4;
+  border: 1px solid #fff8e660;
+  font-size: 12px;
+  font-weight: 580;
+  gap: 6px;
+  box-shadow: 0 2px 9px #20120f1a;
+  backdrop-filter: blur(8px);
+  border-radius: 99px;
+}
+#music-peek:hover {
+  background: #20282c;
+}
+#music-drop,
+#music-loading,
+#music-blank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: absolute;
+  inset: 0;
+  background: #fff5ddef;
+  color: #742f1f;
+  gap: 8px;
+  font: 660 23px/1.3 var(--serif);
+  letter-spacing: -0.03em;
+  z-index: 3;
+  pointer-events: none;
+}
+#music-drop {
+  outline: 2px dashed #ce5934;
+  outline-offset: -12px;
+}
+#music-blank {
+  font-size: clamp(15px, 2vw, 22px);
+  padding-inline: 12px;
+  text-align: center;
+  letter-spacing: -0.025em;
+}
+#music-notes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 550;
+  font-size: 12px;
+  color: #745b47;
+}
+#music-loading > svg {
+  width: 64px;
+  height: 50px;
+  color: #d95632;
+  stroke-dasharray: 142;
+  animation: brush-path 1.6s ease-in-out infinite alternate;
+}
+@keyframes brush-path {
+  from {
+    stroke-dashoffset: 138;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+#music-spark {
+  position: absolute;
+  pointer-events: none;
+  translate: -50% -115%;
+  padding: 6px 12px;
+  border-radius: 22px;
+  background: #26241df2;
+  color: #fff3d3;
+  font: 500 13px/1.15 var(--mono);
+  box-shadow: 0 5px 16px #221f1929;
+  animation: ink-note 0.36s ease-out;
+}
+@keyframes ink-note {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+#music-panel {
+  padding: 11px var(--room-pad) 15px;
+}
+#music-details,
+#music-player,
+#music-excerpt,
+.music-name,
+.print-choices,
+.music-actions {
+  display: flex;
+  align-items: center;
+}
+#music-details {
+  gap: 10px;
+  min-height: 28px;
+  font-size: 13px;
+}
+.music-name {
+  min-width: 0;
+  gap: 7px;
+  flex: 1;
+}
+.music-name svg {
+  flex: none;
+  color: #8b7157;
+}
+#music-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 660;
+  letter-spacing: -0.012em;
+}
+#music-example,
+#music-compare,
+#music-scope {
+  min-height: 29px;
+  background: #f3efe5;
+  border: none;
+  font-size: 12px;
+  color: #544f43;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 3px 9px;
+  gap: 6px;
+}
+#music-example:hover,
+#music-compare[aria-pressed='true'],
+#music-compare:hover {
+  background: #fce8da;
+  color: #a1371d;
+}
+#music-scope {
+  width: auto;
+  height: 29px;
+  appearance: auto;
+  padding-block: 1px;
+  flex: none;
+}
+#music-example,
+#music-compare {
+  flex: none;
+}
+#music-excerpt {
+  gap: 10px;
+  color: #675c49;
+  margin-top: 6px;
+  padding: 6px 12px;
+  background: #f5f0e6;
+  border-radius: 10px;
+}
+.music-room #fields #music-excerpt label {
+  white-space: nowrap;
+  font-size: 12px;
+}
+#music-excerpt output {
+  font: 500 12px/1 var(--mono);
+}
+.music-room #fields #music-at {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  accent-color: #cc4d2e;
+  height: 22px;
+}
+#music-player {
+  gap: 16px;
+  margin-top: 8px;
+}
+#music-play {
+  gap: 9px;
+  min-width: 128px;
+  height: 44px;
+  justify-content: flex-start;
+  font-size: 14px;
+  font-weight: 660;
+  letter-spacing: -0.02em;
+}
+#music-play > i {
+  display: grid;
+  place-items: center;
+  background: #d54b29;
+  color: #fff9e8;
+  border-radius: 50%;
+  width: 39px;
+  height: 39px;
+  box-shadow:
+    inset 0 0 0 1px #b0371742,
+    0 3px 9px #c5421b20;
+}
+#music-play:hover > i {
+  background: #bc3a1a;
+}
+#music-play svg {
+  stroke-width: 2.4;
+}
+#music-player .music-wave {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+}
+#music-wave {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.music-room #fields #music-seek {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  padding: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.music-wave:has(:focus-visible) {
+  outline: 2px solid #c84b2d;
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+#music-time {
+  font: 500 12px/1.2 var(--mono);
+  white-space: nowrap;
+  color: #675f52;
+}
+.music-room #fields #music-status {
+  margin-top: 9px;
+  color: #756c60;
+  line-height: 1.38;
+  font:
+    480 12.5px/1.4 DM,
+    'Microsoft YaHei',
+    sans-serif;
+}
+.music-room #fields #music-status.music-problem {
+  color: #af3418;
+  font-weight: 620;
+}
+.music-room #dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 14px var(--room-pad) 16px;
+  border-top: 1px solid #e6dfd0;
+  gap: 10px;
+  background: #faf8f0;
+}
+.print-choices {
+  gap: 6px;
+}
+.print-choices button {
+  gap: 7px;
+  padding: 4px 9px 4px 4px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  color: #635d50;
+  font-size: 12.5px;
+  font-weight: 620;
+}
+.print-choices button:hover {
+  background: #eee8db;
+}
+.print-choices canvas {
+  width: 47px;
+  height: auto;
+  aspect-ratio: 154/82;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #2915030d;
+  display: block;
+}
+.print-choices button[aria-pressed='true'] {
+  background: #fffaf4;
+  border-color: #c54523;
+  color: #a9361a;
+  box-shadow: 0 2px 4px #50260d08;
+}
+.music-actions {
+  gap: 10px;
+}
+.music-actions button {
+  border-radius: 99px;
+  display: inline-flex;
+  justify-content: center;
+  min-height: 40px;
+  gap: 6px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 640;
+}
+#music-apply {
+  background: #d74a28;
+  color: #fffef5;
+  padding-inline: 18px;
+  box-shadow: inset 0 0 0 1px #a5260c19;
+}
+#music-apply:hover {
+  background: #b63719;
+}
+#music-save {
+  border: 1px solid #d7d0c2;
+  background: #fffdf7;
+}
+#music-save:hover {
+  border-color: #a8a190;
+  background: #f4ece0;
+}
+@media (max-height: 775px) and (min-width: 671px) {
+  #dialog.music-room {
+    --room-pad: 18px;
+    width: min(870px, calc(100vw - 24px), max(635px, calc((100dvh - 264px) * 1.88)));
+  }
+  #dialog.music-room:has(#music-excerpt:not([hidden])) {
+    width: min(870px, calc(100vw - 24px), max(635px, calc((100dvh - 302px) * 1.88)));
+  }
+  .music-room .dialog-head {
+    height: 56px;
+  }
+  #music-panel {
+    padding-block: 8px 10px;
+  }
+  #music-player {
+    margin-top: 3px;
+  }
+  #music-play {
+    height: 40px;
+  }
+  .music-room #dialog-actions {
+    padding-block: 10px 11px;
+  }
+  .music-room #fields #music-status {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 825px), (max-height: 730px) {
+  .print-choices button {
+    font-size: 12px;
+    padding-right: 6px;
+    gap: 5px;
+  }
+  .print-choices canvas {
+    width: 35px;
+  }
+  .print-choices {
+    gap: 3px;
+  }
+  .music-actions {
+    gap: 6px;
+  }
+  .music-actions button,
+  #music-apply {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 670px) {
+  #music-peek {
+    min-height: 29px;
+    font-size: 11px;
+    bottom: 8px;
+    left: 10px;
+    padding-inline: 10px;
+    gap: 4px;
+  }
+  #music-notes {
+    font-size: 11px;
+  }
+  #dialog.music-room {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 18px);
+    --room-pad: 15px;
+    border-radius: 18px;
+  }
+  .music-room .dialog-head {
+    height: 57px;
+    gap: 9px;
+  }
+  .music-room #dialog-title {
+    font-size: 22px;
+    gap: 6px;
+  }
+  .music-room #music-open {
+    padding: 0 10px;
+    font-size: 12px;
+    height: 33px;
+    gap: 5px;
+  }
+  #music-details {
+    font-size: 12px;
+    gap: 5px;
+  }
+  #music-compare,
+  #music-scope {
+    font-size: 11px;
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  #music-compare svg {
+    width: 14px;
+  }
+  #music-player {
+    gap: 10px;
+    margin-top: 7px;
+  }
+  #music-play {
+    min-width: 37px;
+    width: 37px;
+    height: 38px;
+  }
+  #music-play > i {
+    width: 36px;
+    height: 36px;
+  }
+  #music-play span {
+    display: none;
+  }
+  #music-player .music-wave {
+    height: 30px;
+  }
+  #music-time {
+    font-size: 11px;
+  }
+  .music-room #fields #music-status {
+    font-size: 11.5px;
+    margin-top: 6px;
+  }
+  #music-panel {
+    padding-block: 10px 12px;
+  }
+  .music-room #dialog-actions {
+    flex-flow: column;
+    align-items: stretch;
+    gap: 13px;
+    padding-block: 12px 15px;
+  }
+  .print-choices {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .print-choices button {
+    padding: 4px;
+    gap: 4px;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .print-choices canvas {
+    width: 100%;
+    max-width: 66px;
+  }
+  .music-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 9px;
+  }
+  .music-actions button,
+  #music-apply {
+    height: 41px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  #dialog.music-room {
+    --room-pad: 11px;
+  }
+  .music-room .dialog-head {
+    gap: 6px;
+  }
+  .music-room #dialog-title {
+    font-size: 18px;
+    white-space: nowrap;
+  }
+  .music-room #dialog-title svg {
+    width: 18px;
+  }
+  .music-room #music-open {
+    padding-inline: 9px;
+  }
+  #music-compare svg,
+  .music-name svg {
+    display: none;
+  }
+  .print-choices button {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .music-actions button,
+  #music-apply {
+    font-size: 12px;
+  }
+  .print-choices canvas {
+    width: 100%;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape), (max-height: 639px) and (min-width: 660px) {
+  #dialog.music-room,
+  #dialog.music-room:has(#music-excerpt:not([hidden])) {
+    width: min(1000px, calc(100vw - 16px));
+    max-height: calc(100dvh - 10px);
+    border-radius: 13px;
+    --room-pad: 12px;
+  }
+  #dialog.music-room form {
+    display: grid;
+    grid-template-columns: 1fr clamp(224px, 32vw, 288px);
+    grid-template-rows: 46px 1fr auto;
+    align-items: center;
+  }
+  .music-room .dialog-head {
+    grid-column: 1/3;
+    height: 46px;
+  }
+  .music-room #dialog-title {
+    font-size: 20px;
+  }
+  .music-room #fields {
+    display: contents;
+  }
+  .music-room #music-picture {
+    grid-row: 2/4;
+    grid-column: 1;
+  }
+  .music-room #music-panel {
+    grid-row: 2;
+    grid-column: 2;
+    padding-block: 4px 8px;
+    min-width: 0;
+  }
+  .music-room #dialog-actions {
+    grid-row: 3;
+    grid-column: 2;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 9px 12px;
+    gap: 9px;
+  }
+  .print-choices {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .print-choices button {
+    flex-direction: column;
+    justify-content: center;
+    font-size: 11px;
+    padding: 4px;
+  }
+  .print-choices canvas {
+    width: 100%;
+    max-width: 64px;
+  }
+  .music-actions {
+    display: flex;
+    gap: 5px;
+    justify-content: space-between;
+  }
+  .music-actions button,
+  #music-apply {
+    flex: 1;
+    font-size: 11.5px;
+    gap: 5px;
+    min-height: 33px;
+    height: 34px;
+    padding-inline: 7px;
+  }
+  #music-play {
+    min-width: 32px;
+    height: 34px;
+  }
+  #music-play > i {
+    width: 32px;
+    height: 32px;
+  }
+  #music-play span,
+  .music-name svg,
+  #music-compare svg {
+    display: none;
+  }
+  #music-player {
+    gap: 6px;
+  }
+  #music-player .music-wave {
+    height: 28px;
+  }
+  #music-time {
+    font-size: 10px;
+  }
+  .music-room #fields #music-status {
+    font-size: 11px;
+  }
+  #music-details {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  #music-details .music-name {
+    flex: 1 1 100%;
+    font-size: 12px;
+  }
+  #music-compare,
+  #music-scope {
+    font-size: 11.5px;
+    padding-inline: 7px;
+  }
+  #music-excerpt {
+    padding: 4px 8px;
+  }
+}
+@media (max-height: 352px) and (orientation: landscape) {
+  #music-status:not(.music-problem) {
+    display: none;
+  }
+  .print-choices canvas {
+    width: 34px;
+  }
+  #dialog.music-room form {
+    grid-template-rows: 43px 1fr auto;
+  }
+  .music-room #dialog-actions {
+    padding-block: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #music-loading > svg,
+  #music-spark {
+    animation: none;
+  }
+}

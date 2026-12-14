@@ -1,0 +1,14 @@
+submission/
+node_modules/
+dist/
+.git/
+.amplify/
+.env
+.env.*
+release/
+.work/
+test/
+.agents/
+.codex/
+.aws/
+README.md

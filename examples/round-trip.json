@@ -1,0 +1,44 @@
+{
+  "test": "Digital paper round trip",
+  "original": 19,
+  "reply": 33,
+  "wavSHA256": "d8abfd8a51bbf204f369d889ec18379a4c3153ad4783869aeca5e1ac387f9305",
+  "readback": [
+    {
+      "file": "Inkchime-strip.pdf",
+      "inputSHA256": "4ceb11d8841b31666b80cd883c1533b866ede96118818bff92f3685431b29933",
+      "originalSize": [
+        1785,
+        2526
+      ],
+      "analysisSize": [
+        1583,
+        2240
+      ],
+      "bpm": 84,
+      "notes": 52,
+      "steps": 64,
+      "checkCode": "01010100001101001111010001000011",
+      "wavSHA256": "d8abfd8a51bbf204f369d889ec18379a4c3153ad4783869aeca5e1ac387f9305",
+      "byteMatch": true
+    },
+    {
+      "file": "angled-strip.jpg",
+      "inputSHA256": "6f42b5ab0913830887268c56d5bd6ff36017c68f63c7938ebee5e9a813656710",
+      "originalSize": [
+        1688,
+        596
+      ],
+      "analysisSize": [
+        1688,
+        596
+      ],
+      "bpm": 84,
+      "notes": 52,
+      "steps": 64,
+      "checkCode": "01010100001101001111010001000011",
+      "wavSHA256": "d8abfd8a51bbf204f369d889ec18379a4c3153ad4783869aeca5e1ac387f9305",
+      "byteMatch": true
+    }
+  ]
+}

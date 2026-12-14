@@ -1,0 +1,142 @@
+.night {
+  background: #090f23;
+  --ink: #ffcf8d !important;
+  --fg: #fdf5e4;
+  color: #fff8ed;
+  --head: 68px;
+  --foot: 90px;
+}
+.night #app {
+  position: relative;
+  background: #080e20;
+  isolation: isolate;
+  overflow: hidden;
+}
+.dusk {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  animation: dawn 0.9s forwards;
+}
+.dusk canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.night nav,
+.night .desk,
+.night .hero,
+.night .stage-foot,
+.night #labels,
+.night .gift-actions {
+  display: none !important;
+}
+.night header,
+.night .transport {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.night header {
+  position: relative;
+  display: flex;
+  gap: 12px;
+}
+.night .brand {
+  color: #ffefd1;
+}
+.night .brand svg {
+  color: #ffce83;
+}
+.night .studio {
+  display: block;
+  max-width: none;
+  padding: 0;
+}
+.night .showroom {
+  height: calc(100svh - var(--head) - var(--foot));
+  min-height: 0;
+  max-width: none;
+}
+.night #mount {
+  height: 70%;
+  width: min(100vw, 106svh);
+  margin: auto;
+  inset: auto 0 0;
+}
+.night .transport {
+  color: #fff8ec;
+}
+.night .transport-in {
+  max-width: 1100px;
+}
+.night button.icon,
+.night .timecode {
+  color: #e3e7f4;
+}
+.night button.icon:hover,
+.leave-night:hover {
+  background: #ffffff1c;
+  color: #fff5db;
+}
+.night button.play,
+.night button.play:hover {
+  color: #382511;
+  background: #ffdfa2;
+  box-shadow: 0 0 36px #f6ca8638;
+}
+.night .loop[aria-pressed='true'] {
+  color: #f4ce84;
+  background: transparent;
+}
+.night .leave-night {
+  height: 38px;
+  background: #fff1db0a;
+  color: #fff3de;
+  border: 1px solid #fae2b349;
+  padding: 0 16px;
+  border-radius: 24px;
+}
+.night .star-title {
+  font-family: var(--serif);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  position: absolute;
+  text-align: center;
+  left: 50%;
+  translate: -50%;
+  max-width: 41%;
+  font-size: 18px;
+  color: #f2e7d4;
+}
+@media (max-width: 800px) {
+  .night .star-title {
+    display: none;
+  }
+  .night .leave-night {
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  .night {
+    --foot: 72px;
+    --head: 58px;
+  }
+  .night .showroom {
+    height: calc(100svh - var(--head) - var(--foot));
+  }
+  .night #mount {
+    bottom: 0;
+    height: 65%;
+  }
+}
+@keyframes dawn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

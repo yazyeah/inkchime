@@ -1,0 +1,28 @@
+{
+  "name": "inkchime",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Draw a melody and give someone a working mechanical music box.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "portable": "node scripts/build.mjs --portable && node scripts/examples.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check:paper": "node scripts/check-paper.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "lucide": "1.91.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

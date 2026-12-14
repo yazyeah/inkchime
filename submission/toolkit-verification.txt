@@ -1,0 +1,28 @@
+Inkchime | Local AWS Agent Toolkit verification
+2026-12-12 17:42:34Z
+
+> aws --version
+aws-cli/2.43.7 Python/3.14.10 Windows/11 exe/AMD64
+
+> aws agent-toolkit list-installed-skills --agent codex --query 'skills[].{Agent:agent,Skill:name}' --output table --no-cli-pager
+--------------------------
+|  list-installed-skills |
++--------+---------------+
+|  Agent |     Skill     |
++--------+---------------+
+|  Codex |  aws-amplify  |
++--------+---------------+
+
+
+> Get-Content ~/.agents/skills/aws-amplify/.aws-skill-metadata
+{"version": "v3"}
+
+> (Get-FileHash ~/.agents/skills/aws-amplify/SKILL.md -Algorithm SHA256).Hash
+14FF3D0279A0B3CD783EF6F13881CD97FBFE05A9FF7FE2BF0679A6974CFFF551
+
+> $env:AWS_AMPLIFY_TELEMETRY = "0"
+> aws amplifygen3 local init --app inkchime --type frontend-only --skip-install --no-cli-pager
+{"ok": true, "data": {"app": "inkchime", "type": "frontend-only", "config": "amplify.jsonc (updated)", "path": "D:\\AWS Hackthon"}, "next_steps": ["aws amplifygen3 deploy"]}
+
+> (Get-FileHash amplify.jsonc -Algorithm SHA256).Hash
+BA64AAB4861894F9C3596A4CDFC9A09F1457B2541C07A79AB9720C5E699A1297
