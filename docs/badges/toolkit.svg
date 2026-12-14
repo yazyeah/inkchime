@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="26" viewBox="0 0 120 26" role="img" aria-label="How we used AWS Agent Toolkit">
+  <title>How we used AWS Agent Toolkit</title>
+  <rect width="120" height="26" rx="4" fill="#4c5562"/>
+  <path d="M60 0h56q4 0 4 4v18q0 4-4 4H60Z" fill="#a34b12"/>
+  <g transform="translate(7 5) scale(0.6666666666666666)" color="#fff" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 1.7 9.3 5.2v10.2L12 22.3l-9.3-5.2V6.9L12 1.7Zm0 20.6V12L2.7 6.9M12 12l9.3-5.1M7.35 4.3l9.3 5.15v3.65"/></g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" fill="white">
+    <text x="43" y="17.45">AWS</text>
+    <text x="90" y="17.45">Toolkit</text>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="26" viewBox="0 0 112 26" role="img" aria-label="Trailhead · piano score (MIDI)">
+  <title>Trailhead · piano score (MIDI)</title>
+  <rect width="112" height="26" rx="4" fill="#4c5562"/>
+  <path d="M65 0h43q4 0 4 4v18q0 4-4 4H65Z" fill="#2b63ab"/>
+  <g transform="translate(7 5) scale(0.6666666666666666)" color="#fff" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.2"/><path d="M7 12v8m5-8v8m5-8v8"/><path fill="white" stroke="none" d="M5.6 4h2.8v8.7H5.6zm5 0h2.8v8.7h-2.8zm5 0h2.8v8.7h-2.8z"/></g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" fill="white">
+    <text x="45.5" y="17.45">Score</text>
+    <text x="88.5" y="17.45">MIDI</text>
+  </g>
+</svg>

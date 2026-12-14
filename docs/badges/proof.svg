@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="109" height="26" viewBox="0 0 109 26" role="img" aria-label="Amplify skill verification output">
+  <title>Amplify skill verification output</title>
+  <rect width="109" height="26" rx="4" fill="#4c5562"/>
+  <path d="M57 0h48q4 0 4 4v18q0 4-4 4H57Z" fill="#6848a7"/>
+  <g transform="translate(7 5) scale(0.6666666666666666)" color="#fff" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.6H6.1A2.1 2.1 0 0 0 4 4.7v14.6a2.1 2.1 0 0 0 2.1 2.1h11.8a2.1 2.1 0 0 0 2.1-2.1V8.6zM14 2.6v6h6"/><path d="m8.1 14.3 2.7 2.6 5.1-5.2"/></g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" fill="white">
+    <text x="41.5" y="17.45">Skill</text>
+    <text x="83" y="17.45">Proof</text>
+  </g>
+</svg>

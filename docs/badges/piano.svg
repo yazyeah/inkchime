@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="113" height="26" viewBox="0 0 113 26" role="img" aria-label="Trailhead · original piano recording (WAV)">
+  <title>Trailhead · original piano recording (WAV)</title>
+  <rect width="113" height="26" rx="4" fill="#4c5562"/>
+  <path d="M65 0h44q4 0 4 4v18q0 4-4 4H65Z" fill="#126e54"/>
+  <g transform="translate(7 5) scale(0.6666666666666666)" color="#fff" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m4-8v12m4-15v18m4-13v8m4-11v14m4-9v4"/></g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" fill="white">
+    <text x="45.5" y="17.45">Piano</text>
+    <text x="89" y="17.45">WAV</text>
+  </g>
+</svg>

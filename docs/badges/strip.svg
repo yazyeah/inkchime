@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="26" viewBox="0 0 106 26" role="img" aria-label="Print the A4 music box strip (PDF)">
+  <title>Print the A4 music box strip (PDF)</title>
+  <rect width="106" height="26" rx="4" fill="#4c5562"/>
+  <path d="M61 0h41q4 0 4 4v18q0 4-4 4H61Z" fill="#126e83"/>
+  <g transform="translate(7 5) scale(0.6666666666666666)" color="#fff" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H4a2 2 0 0 1-2-2v-5c0-1.2.8-2 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3M7 14h10v7H7zm11-3h.2"/></g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" fill="white">
+    <text x="43.5" y="17.45">Strip</text>
+    <text x="83.5" y="17.45">PDF</text>
+  </g>
+</svg>

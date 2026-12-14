@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="153" height="36" viewBox="0 0 153 36" role="img" aria-label="Open a letter">
+  <title>Open a letter</title>
+  <rect x=".5" y=".5" width="152" height="35" rx="9" fill="#233453" stroke="#506688"/>
+  <g transform="translate(12 9) scale(0.75)" color="#fff9eb" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="4.5" width="21" height="15.3" rx="2.5"/><path d="m2 6 10 7.3L22 6M2.5 19l6.9-7M21.6 19l-6.9-7"/></g>
+  <text x="37" y="23" fill="#fff9eb" font-family="Arial, Helvetica, sans-serif" font-size="13.8" font-weight="600">Open a letter</text>
+  <path d="M132 21.5l7-7m-6 0h6v6" stroke="#ffd286" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55" fill="none"/>
+</svg>
